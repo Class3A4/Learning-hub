@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Art 4 Hub | Mr. Frimpong</title>
+<style>
+  :root {
+    --text: #f5f5ff; --muted: #c4c4e0;
+    --card: rgba(255,255,255,0.08); --border: rgba(255,255,255,0.15);
+    --input: rgba(255,255,255,0.08); --chatbox: rgba(0,0,0,0.25);
+    --c1: #7c3aed; --c2: #06b6d4; --c3: #f59e0b; --c4: #ec4899;
+    --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e; --bg4: #1e3a5f;
+  }
+  body.light {
+    --text: #1a1a2e; --muted: #4a4a6a;
+    --card: rgba(255,255,255,0.75); --border: rgba(0,0,0,0.12);
+    --input: rgba(255,255,255,0.95); --chatbox: rgba(255,255,255,0.6);
+    --bg1: #e0f2fe; --bg2: #ede9fe; --bg3: #fdf2f8; --bg4: #ecfeff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--text); background: var(--bg1);
+    line-height: 1.6; overflow-x: hidden;
+  }
+  body.dys { font-family: Verdana, Arial, sans-serif; letter-spacing: 0.02em; }
+
+  /* Backgrounds */
+  #bg {
+    position: fixed; inset: 0; z-index: -2;
+    background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+    background-size: 400% 400%; animation: shift 15s ease infinite;
+  }
+  @keyframes shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  #particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 5%; background: rgba(15,12,41,0.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  body.light nav { background: rgba(255,255,255,0.6); }
+  .logo {
+    font-weight: 800; font-size: 1.15rem;
+    background: linear-gradient(90deg, var(--c2), var(--c4));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .navlinks { display: flex; gap: 14px; list-style: none; flex-wrap: wrap; }
+  .navlinks a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .navlinks a:hover { color: var(--c2); }
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tbtn, .toolbar select {
+    padding: 5px 10px; border-radius: 10px; cursor: pointer; font-size: 0.85rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+  }
+
+  /* Sections */
+  section { padding: 100px 6% 60px; }
+  #home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.15; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: 20px; }
+  h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .gradient-text {
+    background: linear-gradient(90deg, var(--c1), var(--c2), var(--c4), var(--c3));
+    background-size: 300% 300%; -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shift 8s ease infinite;
+  }
+  .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin: 18px 0 28px; }
+  .sub-title { color: var(--muted); margin-bottom: 14px; }
+  .sub-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; padding: 11px 24px; border-radius: 40px; border: none; cursor: pointer;
+    color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none;
+    background: linear-gradient(90deg, var(--c1), var(--c4));
+    box-shadow: 0 8px 24px rgba(124,58,237,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); }
+  .btn.alt { background: linear-gradient(90deg, var(--c2), var(--c1)); }
+  .btn.small { padding: 7px 14px; font-size: 0.85rem; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .chip {
+    padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); transition: all 0.25s;
+  }
+  .chip:hover { background: var(--c3); color: #111; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,0.3); }
+  .card p { color: var(--muted); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 26px; }
+  .panel > p { color: var(--muted); margin-bottom: 14px; }
+
+  /* Stats */
+  .stats { display: flex; gap: 30px; margin-top: 36px; flex-wrap: wrap; }
+  .stat { font-size: 2rem; font-weight: 800; color: var(--c3); }
+  .stat-label { color: var(--muted); font-size: 0.9rem; }
+  #streakInfo { margin-top: 18px; color: var(--c3); font-weight: 600; }
+  #heroJoke { margin-top: 18px; color: var(--c3); font-size: 1.1rem; min-height: 28px; }
+
+  .float { display: inline-block; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 30px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); transition: all 0.3s;
+  }
+  .tab-btn:hover, .tab-btn.active { background: linear-gradient(90deg, var(--c1), var(--c2)); border-color: transparent; color: #fff; }
+  .tab-panel { display: none; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tab-panel.active { display: grid; animation: fadeIn 0.6s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Fun facts */
+  #factBox { min-height: 110px; font-size: 1.2rem; text-align: center; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s; }
+
+  /* Quiz options */
+  .quiz-option {
+    display: block; width: 100%; text-align: left; margin-top: 10px; padding: 12px 16px;
+    border-radius: 12px; cursor: pointer; background: rgba(127,127,180,0.12);
+    border: 1px solid var(--border); color: var(--text); font-size: 1rem; transition: all 0.25s;
+  }
+  .quiz-option:hover:not(:disabled) { background: rgba(6,182,212,0.25); }
+  .quiz-option.correct { background: rgba(34,197,94,0.45); border-color: #22c55e; }
+  .quiz-option.wrong { background: rgba(239,68,68,0.45); border-color: #ef4444; }
+  .quiz-option:disabled { cursor: default; }
+  .feedback { margin-top: 14px; font-weight: 600; min-height: 26px; }
+
+  /* Flashcards */
+  .flash-wrap { perspective: 1000px; max-width: 480px; margin: 0 auto 14px; }
+  .flashcard { position: relative; height: 200px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
+    border-radius: 16px; background: var(--card); border: 1px solid var(--border);
+  }
+  .face.back { transform: rotateY(180deg); }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+
+  /* Memory game */
+  .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mem-card {
+    min-height: 90px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer;
+    background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; font-size: 0.8rem;
+    padding: 6px; font-weight: 600; transition: transform 0.3s;
+  }
+  .mem-card.open { background: var(--input); color: var(--text); }
+  .mem-card.done { background: rgba(34,197,94,0.4); color: var(--text); }
+
+  /* Scramble, timer */
+  .big { font-size: 2rem; font-weight: 800; letter-spacing: 0.25em; text-align: center; color: var(--c3); margin: 10px 0; }
+  .timer { font-size: 3rem; font-weight: 800; text-align: center; color: var(--c2); }
+  input[type="text"], input[type="number"], textarea, select {
+    padding: 11px 14px; border-radius: 12px; font-size: 1rem; border: 1px solid var(--border);
+    background: var(--input); color: var(--text); outline: none; font-family: inherit;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--c2); box-shadow: 0 0 10px rgba(6,182,212,0.4); }
+  textarea { width: 100%; min-height: 110px; }
+  .field { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .field input[type="number"], .field input[type="text"] { width: 130px; }
+  .result { margin-top: 12px; font-weight: 600; color: var(--c2); }
+
+  /* Labs */
+  .bar-wrap { background: var(--input); border-radius: 10px; height: 22px; overflow: hidden; margin: 8px 0; }
+  .bar { height: 100%; width: 0; border-radius: 10px; transition: width 0.4s; }
+  .demand-bar { background: linear-gradient(90deg, var(--c1), var(--c4)); }
+  .supply-bar { background: linear-gradient(90deg, var(--c2), #22c55e); }
+  .region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .region-tile {
+    padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); transition: all 0.25s;
+  }
+  .region-tile:hover { background: rgba(6,182,212,0.25); }
+  .region-tile.correct { background: rgba(34,197,94,0.5); }
+  .region-tile.wrong { background: rgba(239,68,68,0.5); }
+  .swatch { width: 100%; height: 70px; border-radius: 14px; border: 1px solid var(--border); margin-top: 10px; }
+  .kente-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; max-width: 360px; margin: 0 auto; }
+  .kente-cell { aspect-ratio: 1 / 1; border-radius: 4px; cursor: pointer; border: 1px solid rgba(0,0,0,0.2); }
+  .pixel-grid {
+    display: grid; grid-template-columns: repeat(16, 1fr); gap: 1px; max-width: 360px; margin: 0 auto;
+    background: var(--border); touch-action: none; user-select: none;
+  }
+  .pixel { aspect-ratio: 1 / 1; background: #1e1e2e; }
+  pre { background: var(--chatbox); border-radius: 12px; padding: 12px; overflow-x: auto; font-size: 0.85rem; white-space: pre; margin-top: 10px; }
+  .code-box { font-family: Consolas, "Courier New", monospace; min-height: 150px; }
+  canvas.draw { width: 100%; max-width: 640px; height: auto; border-radius: 14px; background: #fff; touch-action: none; cursor: crosshair; border: 1px solid var(--border); display: block; margin: 0 auto; }
+  .gallery-img { width: 100%; border-radius: 12px; margin-bottom: 10px; max-height: 260px; object-fit: contain; background: var(--input); }
+
+  /* Chatbot */
+  .chat-wrap { max-width: 760px; width: 100%; margin: 0 auto; }
+  #chatBox {
+    height: 360px; overflow-y: auto; padding: 16px; background: var(--chatbox);
+    border-radius: 18px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; white-space: pre-wrap; animation: pop 0.35s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  .msg.bot { background: rgba(124,58,237,0.35); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: rgba(6,182,212,0.35); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .typing { font-style: italic; color: var(--muted); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  #chatForm { display: flex; gap: 10px; margin-top: 10px; }
+  #chatInput { flex: 1; border-radius: 30px; }
+
+  /* Class section */
+  .badge-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 10px; }
+  .badge { padding: 12px; border-radius: 14px; border: 1px solid var(--border); text-align: center; font-size: 0.95rem; }
+  .badge.on { background: linear-gradient(90deg, rgba(245,158,11,0.35), rgba(236,72,153,0.35)); }
+  .badge.off { opacity: 0.45; }
+  #progressInfo { color: var(--c2); font-weight: 600; margin-bottom: 8px; }
+
+  /* Dashboard */
+  #dashboard { display: none; }
+  #dashboard.open { display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+
+  /* Toast and confetti */
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px);
+    background: var(--c1); color: #fff; padding: 12px 20px; border-radius: 30px; z-index: 300;
+    transition: transform 0.4s; max-width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  .confetti { position: fixed; top: -40px; z-index: 200; pointer-events: none; font-size: 1.6rem; animation: fall 2.6s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+  footer { text-align: center; padding: 30px 6%; color: var(--muted); font-size: 0.9rem; }
+  #printArea { display: none; }
+
+  @media (max-width: 640px) {
+    .navlinks { gap: 8px; font-size: 0.8rem; }
+    .msg { max-width: 96%; }
+    #chatBox { height: 320px; }
+    .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .mem-card { min-height: 70px; font-size: 0.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; color: #000; background: #fff; padding: 20px; }
+    #printArea p { color: #000; margin: 8px 0; }
+    #printArea h1 { color: #000; font-size: 1.6rem; margin-bottom: 10px; }
+  }
+/* ===== EXTRA ANIMATIONS ===== */
+.btn, .tbtn, .chip, .tab-btn, .region-tile, .quiz-option { position: relative; overflow: hidden; }
+
+.ripple {
+position: absolute; border-radius: 50%; transform: scale(0);
+background: rgba(255,255,255,0.45); pointer-events: none;
+animation: ripple 0.6s linear;
+}
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+.sparkle {
+position: fixed; width: 8px; height: 8px; border-radius: 50%;
+pointer-events: none; z-index: 250;
+background: radial-gradient(circle, #ffffff, var(--c3));
+animation: sparkleFade 0.7s ease-out forwards;
+}
+@keyframes sparkleFade {
+to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+.blob {
+position: fixed; width: 380px; height: 380px; border-radius: 50%;
+filter: blur(70px); opacity: 0.35; z-index: -2; pointer-events: none;
+animation: blobMove 18s ease-in-out infinite alternate;
+}
+.blob.b1 { background: var(--c1); top: -100px; left: -100px; }
+.blob.b2 { background: var(--c2); bottom: -120px; right: -80px; animation-duration: 22s; }
+.blob.b3 { background: var(--c4); top: 40%; left: 45%; animation-duration: 26s; }
+@keyframes blobMove {
+0% { transform: translate(0, 0) scale(1); }
+100% { transform: translate(80px, 60px) scale(1.2); }
+}
+
+#home h1 { animation: slideDown 1s cubic-bezier(.2,.8,.2,1) backwards; }
+#home .subtitle { animation: fadeUp 1.2s ease 0.3s backwards; }
+#home .btn { animation: fadeUp 1s ease 0.6s backwards; }
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-30px) scale(0.96); }
+to { opacity: 1; transform: none; }
+}
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: none; }
+}
+.fadeUpAnim { animation: fadeUp 0.6s ease; }
+
+.navlinks a { position: relative; }
+.navlinks a::after {
+content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px;
+background: linear-gradient(90deg, var(--c2), var(--c4)); transition: width 0.3s;
+}
+.navlinks a:hover::after { width: 100%; }
+nav { transition: padding 0.3s, box-shadow 0.3s; }
+nav.scrolled { padding-top: 6px; padding-bottom: 6px; box-shadow: 0 8px 25px rgba(0,0,0,0.35); }
+
+.card:hover h3 { animation: wiggle 0.6s ease; }
+@keyframes wiggle {
+0%, 100% { transform: rotate(0); }
+25% { transform: rotate(-4deg); }
+75% { transform: rotate(4deg); }
+}
+
+.shake { animation: shake 0.5s; }
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+20% { transform: translateX(-8px); }
+40% { transform: translateX(8px); }
+60% { transform: translateX(-6px); }
+80% { transform: translateX(6px); }
+}
+.bounce { animation: bounce 0.6s; }
+@keyframes bounce {
+0%, 100% { transform: scale(1); }
+30% { transform: scale(1.08); }
+60% { transform: scale(0.97); }
+}
+
+.tab-btn.active { animation: pop 0.4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+.blob, .sparkle { display: none; }
+/* ===== TOUCH AND BRIGHTER ANIMATIONS ===== */
+.blob { opacity: 0.6; }
+.sparkle { width: 12px; height: 12px; }
+</style> 
+   
+</head>
+<body>
+
+<div id="bg"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="logo">🎨 GA4 Hub</div>
+  <ul class="navlinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#electives">Electives</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study</a></li>
+    <li><a href="#facts">Facts</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#create">Create</a></li>
+    <li><a href="#artie">Ask Artie</a></li>
+    <li><a href="#class">Class</a></li>
+  </ul>
+  <div class="toolbar">
+    <select id="langSelect" title="Language">
+      <option value="en">English</option>
+      <option value="pidgin">Pidgin</option>
+      <option value="twi">Twi</option>
+    </select>
+    <button class="tbtn" id="themeBtn" title="Light or dark">🌙</button>
+    <button class="tbtn" id="smallerBtn" title="Smaller text">A−</button>
+    <button class="tbtn" id="biggerBtn" title="Bigger text">A+</button>
+    <button class="tbtn" id="dysBtn" title="Dyslexia-friendly font">Aa</button>
+    <button class="tbtn" id="soundBtn" title="Sound effects">🔊</button>
+    <button class="tbtn" id="ttsBtn" title="Artie reads answers aloud">🗣️ Off</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="reveal show">
+    <p style="color:var(--c2); font-weight:700; letter-spacing:2px;" id="welcomeText">WELCOME, STUDENTS 👋</p>
+    <h1><span class="gradient-text">General Art 4</span><br>Learning Hub <span class="float">🎓</span></h1>
+    <p class="subtitle">
+      Explore Computing, Economics, Geography and Elective Mathematics in a fun, creative way.
+      Ask our AI assistant <strong>Artie</strong> anything, play games, build art, and laugh along the way!
+    </p>
+    <div class="row" style="justify-content:flex-start;">
+      <a class="btn" id="startBtn" href="#electives">Start Exploring 🚀</a>
+      <button class="btn alt" id="heroJokeBtn">Tell me a joke 😂</button>
+    </div>
+    <p id="heroJoke"></p>
+    <p id="streakInfo"></p>
+  </div>
+  <div class="stats reveal">
+    <div><div class="stat" data-target="4">0</div><div class="stat-label">Electives</div></div>
+    <div><div class="stat" data-target="25">0</div><div class="stat-label">Topics for Artie</div></div>
+    <div><div class="stat" data-target="16">0</div><div class="stat-label">Glossary terms</div></div>
+    <div><div class="stat" data-target="12">0</div><div class="stat-label">Badges to earn</div></div>
+  </div>
+</section>
+
+<!-- ELECTIVES -->
+<section id="electives">
+  <h2 class="reveal">Our <span class="gradient-text">Electives</span> <span class="float">📚</span></h2>
+  <div class="tabs reveal">
+    <button class="tab-btn active" data-tab="panel-comp">💻 Computing</button>
+    <button class="tab-btn" data-tab="panel-econ">💰 Economics</button>
+    <button class="tab-btn" data-tab="panel-geo">🌍 Geography</button>
+    <button class="tab-btn" data-tab="panel-math">➗ Elective Maths</button>
+    <button class="tab-btn" id="readBtn">🔊 Read this aloud</button>
+  </div>
+
+  <div id="panel-comp" class="tab-panel active">
+    <div class="card"><h3>🔢 Binary</h3><p>Computers think in 0s and 1s. Photos, songs and videos are all stored as binary.</p></div>
+    <div class="card"><h3>📝 Algorithms</h3><p>An algorithm is a clear, step-by-step set of instructions that solves a problem.</p></div>
+    <div class="card"><h3>🐍 Python</h3><p>A friendly, powerful language whose code reads almost like plain English.</p></div>
+    <div class="card"><h3>🤖 Artificial Intelligence</h3><p>AI systems learn patterns from data to answer questions and make predictions.</p></div>
+  </div>
+
+  <div id="panel-econ" class="tab-panel">
+    <div class="card"><h3>⚖️ Supply and Demand</h3><p>When demand is high and supply is low, prices usually rise. The reverse is also true.</p></div>
+    <div class="card"><h3>🔄 Opportunity Cost</h3><p>Every choice has a cost: the next best option you gave up when you chose.</p></div>
+    <div class="card"><h3>📈 Inflation</h3><p>A general rise in prices over time, which reduces what your money can buy.</p></div>
+    <div class="card"><h3>🏭 GDP</h3><p>Gross Domestic Product is the total value of goods and services a country produces.</p></div>
+    <div class="card"><h3>🇬🇭 Ghana's Exports</h3><p>Gold and cocoa are among Ghana's major exports, so world prices for them affect the economy.</p></div>
+  </div>
+
+  <div id="panel-geo" class="tab-panel">
+    <div class="card"><h3>🧭 Latitude and Longitude</h3><p>Latitude measures north and south of the equator. Longitude measures east and west of the Prime Meridian.</p></div>
+    <div class="card"><h3>🌊 Lake Volta</h3><p>Created by the Akosombo Dam in Ghana, Lake Volta is one of the largest man-made lakes in the world.</p></div>
+    <div class="card"><h3>🌦️ Climate Zones</h3><p>Climate depends on latitude, altitude, distance from the sea and prevailing winds.</p></div>
+    <div class="card"><h3>🗺️ Map Scale</h3><p>A map scale shows how much real distance one unit on the map represents.</p></div>
+  </div>
+
+  <div id="panel-math" class="tab-panel">
+    <div class="card"><h3>📐 Pythagoras' Theorem</h3><p>In a right-angled triangle, a² + b² = c², where c is the longest side (hypotenuse).</p></div>
+    <div class="card"><h3>💯 Percentages</h3><p>To find 20% of 150, multiply 150 by 0.20. The answer is 30.</p></div>
+    <div class="card"><h3>✖️ Quadratic Formula</h3><p>For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) / 2a.</p></div>
+    <div class="card"><h3>🎲 Probability</h3><p>Probability is a number from 0 (impossible) to 1 (certain) showing how likely an event is.</p></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <h2 class="reveal">A to Z <span class="gradient-text">Glossary</span> <span class="float">🔤</span></h2>
+  <div class="panel reveal">
+    <input type="text" id="glossSearch" placeholder="Search a term or word..." style="width:100%;">
+  </div>
+  <div class="sub-grid" id="glossList"></div>
+</section>
+
+<!-- STUDY ZONE -->
+<section id="study">
+  <h2 class="reveal">Study <span class="gradient-text">Zone</span> <span class="float">📖</span></h2>
+
+  <div class="sub-grid">
+    <div class="panel reveal">
+      <h3>🃏 Flashcards</h3>
+      <p>Click a card to flip it. Flipping 10 cards earns a badge.</p>
+      <div class="flash-wrap">
+        <div class="flashcard" id="flashCard">
+          <div class="face front"><h3 id="cardFront"></h3></div>
+          <div class="face back"><p id="cardBack"></p></div>
+        </div>
+      </div>
+      <p id="cardCount" style="text-align:center; color:var(--c2);"></p>
+      <div class="row">
+        <button class="btn small" id="prevCard">⬅️ Previous</button>
+        <button class="btn small" id="nextCard">Next ➡️</button>
+        <button class="btn small alt" id="shuffleCards">🔀 Shuffle</button>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <h3>🧠 Memory Match</h3>
+      <p>Match each term with its meaning.</p>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <p id="memoryInfo" class="result"></p>
+      <div class="row"><button class="btn small" id="memoryReset">New game 🔁</button></div>
+    </div>
+
+    <div class="panel reveal">
+      <h3>🔤 Word Scramble</h3>
+      <p>Unscramble the subject word.</p>
+      <div class="big" id="scrambleText"></div>
+      <div class="field">
+        <input type="text" id="scrambleInput" placeholder="Your answer" autocomplete="off" maxlength="20">
+        <button class="btn small" id="scrambleCheck">Check ✅</button>
+        <button class="btn small alt" id="scrambleNext">Next word ➡️</button>
+      </div>
+      <p id="scrambleMsg" class="result"></p>
+    </div>
+
+    <div class="panel reveal">
+      <h3>⏱️ Study Timer (Pomodoro)</h3>
+      <p>25 minutes of focus, then a 5-minute break.</p>
+      <div class="timer" id="pomoDisplay">25:00</div>
+      <p id="pomoMode" style="text-align:center; color:var(--muted);">Study time 📖</p>
+      <div class="row">
+        <button class="btn small" id="pomoStart">Start ▶️</button>
+        <button class="btn small alt" id="pomoReset">Reset 🔁</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS AND DAILY CHALLENGE -->
+<section id="facts">
+  <h2 class="reveal">Fun <span class="gradient-text">Facts</span> &amp; Daily Challenge <span class="float">🤩</span></h2>
+  <div class="sub-grid">
+    <div class="panel reveal">
+      <h3>💡 Fun Fact</h3>
+      <div id="factBox"></div>
+      <div class="row"><button class="btn alt small" id="nextFactBtn">Next fact ➡️</button></div>
+    </div>
+    <div class="panel reveal">
+      <h3>⭐ Today's Challenge</h3>
+      <p id="dailyQ" style="font-weight:600;"></p>
+      <div id="dailyOptions"></div>
+      <p id="dailyMsg" class="feedback"></p>
+      <p id="mysteryFact" style="color:var(--c3); margin-top:10px;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2 class="reveal">Quick <span class="gradient-text">Quiz</span> <span class="float">🧠</span></h2>
+  <div class="panel reveal" style="max-width:720px; margin:0 auto;">
+    <p id="qCount" style="color:var(--c2); font-weight:600;"></p>
+    <h3 id="qText" style="font-size:1.2rem; margin-top:6px;"></h3>
+    <div id="qOptions"></div>
+    <p id="quizFeedback" class="feedback"></p>
+    <div class="row">
+      <button class="btn" id="nextQBtn" style="display:none;">Next question ➡️</button>
+      <button class="btn alt" id="restartBtn" style="display:none;">Play again 🔁</button>
+      <button class="btn small" id="printBtn">🖨️ Print worksheet</button>
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs">
+  <h2 class="reveal">Interactive <span class="gradient-text">Labs</span> <span class="float">🧪</span></h2>
+
+  <div class="sub-grid">
+    <!-- Economics simulator -->
+    <div class="panel reveal">
+      <h3>📈 Market Simulator</h3>
+      <p>Move the price. Demand falls as price rises and supply rises with price. Find the equilibrium.</p>
+      <input type="range" id="priceSlider" min="0" max="40" step="1" value="10" style="width:100%;">
+      <p id="priceLabel" style="font-weight:600;"></p>
+      <p id="demandLine"></p>
+      <div class="bar-wrap"><div class="bar demand-bar" id="demandBar"></div></div>
+      <p id="supplyLine"></p>
+      <div class="bar-wrap"><div class="bar supply-bar" id="supplyBar"></div></div>
+      <p id="marketMsg" class="result"></p>
+      <p id="equilibriumInfo" style="color:var(--muted); margin-top:8px;"></p>
+    </div>
+
+    <!-- Geography region tiles -->
+    <div class="panel reveal">
+      <h3>🗺️ Ghana Region Finder</h3>
+      <p>A simplified tile grid of Ghana's 16 regions. Click the region asked for. (Swap in a real map image later if you wish.)</p>
+      <p id="regionQ" style="font-weight:600;"></p>
+      <div class="region-grid" id="regionGrid"></div>
+      <p id="regionMsg" class="result"></p>
+      <div class="row"><button class="btn small" id="newRegionBtn">New region 🔁</button></div>
+    </div>
+
+    <!-- Distance calculator -->
+    <div class="panel reveal">
+      <h3>🧭 Distance Calculator</h3>
+      <p>Straight-line distance between two places, using latitude and longitude.</p>
+      <div class="field">
+        <select id="cityA"></select>
+        <span>to</span>
+        <select id="cityB"></select>
+        <button class="btn small" id="distBtn">Calculate</button>
+      </div>
+      <p id="distResult" class="result"></p>
+    </div>
+
+    <!-- Maths lab: Pythagoras -->
+    <div class="panel reveal">
+      <h3>📐 Pythagoras Lab</h3>
+      <p>Find the hypotenuse from two legs, or find a missing leg from the hypotenuse.</p>
+      <div class="field">
+        <select id="pythMode">
+          <option value="hyp">Find hypotenuse (legs a and b)</option>
+          <option value="leg">Find missing leg (hypotenuse c and leg a)</option>
+        </select>
+      </div>
+      <div class="field">
+        <input type="number" id="mathA" placeholder="First value" min="0" step="any">
+        <input type="number" id="mathB" placeholder="Second value" min="0" step="any">
+        <button class="btn small" id="pythBtn">Solve</button>
+      </div>
+      <p id="pythResult" class="result"></p>
+    </div>
+
+    <!-- Maths lab: quadratic -->
+    <div class="panel reveal">
+      <h3>✖️ Quadratic Solver</h3>
+      <p>Solve ax² + bx + c = 0.</p>
+      <div class="field">
+        <input type="number" id="qa" placeholder="a" step="any">
+        <input type="number" id="qb" placeholder="b" step="any">
+        <input type="number" id="qc" placeholder="c" step="any">
+        <button class="btn small" id="quadBtn">Solve</button>
+      </div>
+      <p id="quadResult" class="result"></p>
+    </div>
+
+    <!-- Colour mixer -->
+    <div class="panel reveal">
+      <h3>🎨 Colour Mixer</h3>
+      <p>Mix two primary colours to see the secondary colour.</p>
+      <div class="field">
+        <select id="mixA">
+          <option value="red">Red</option><option value="yellow">Yellow</option><option value="blue">Blue</option>
+        </select>
+        <span>+</span>
+        <select id="mixB">
+          <option value="yellow">Yellow</option><option value="blue">Blue</option><option value="red">Red</option>
+        </select>
+      </div>
+      <div id="mixResult"></div>
+    </div>
+
+    <!-- Kente maker -->
+    <div class="panel reveal">
+      <h3>🧵 Kente Pattern Maker</h3>
+      <p>Click cells to change their colour. Turn on mirror mode for symmetry, the idea behind many Kente designs.</p>
+      <div class="kente-grid" id="kenteGrid"></div>
+      <div class="row">
+        <label><input type="checkbox" id="kenteMirror" checked> Mirror symmetry</label>
+        <button class="btn small" id="kenteClear">Clear</button>
+        <button class="btn small alt" id="kenteRandom">Random 🎲</button>
+      </div>
+    </div>
+
+    <!-- Pixel art -->
+    <div class="panel reveal">
+      <h3>👾 Pixel Art and Binary</h3>
+      <p>Paint a 16 × 16 picture. Then see how the computer stores it: 1 means a painted pixel, 0 means empty.</p>
+      <div class="pixel-grid" id="pixelGrid"></div>
+      <div class="row">
+        <input type="color" id="pixelColor" value="#7c3aed">
+        <button class="btn small" id="pixelClear">Clear</button>
+        <button class="btn small alt" id="pixelBinary">Show binary</button>
+      </div>
+      <pre id="pixelBinaryOut"></pre>
+    </div>
+
+    <!-- Golden ratio and tessellation -->
+    <div class="panel reveal">
+      <h3>🌀 Golden Ratio and Tessellation</h3>
+      <p>Enter a long side. The golden ratio (about 1.618) gives the short side.</p>
+      <div class="field">
+        <input type="number" id="goldLen" placeholder="Long side" min="0" step="any">
+      </div>
+      <p id="goldResult" class="result"></p>
+      <p style="margin-top:14px; color:var(--muted);">A tessellation is a pattern that covers a surface with no gaps. Squares do this:</p>
+      <svg viewBox="0 0 200 120" width="100%" role="img" aria-label="Square tessellation" style="border-radius:12px; margin-top:8px;">
+        <defs>
+          <pattern id="tess" width="30" height="30" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="15" height="15" fill="#7c3aed"/>
+            <rect x="15" y="0" width="15" height="15" fill="#06b6d4"/>
+            <rect x="0" y="15" width="15" height="15" fill="#06b6d4"/>
+            <rect x="15" y="15" width="15" height="15" fill="#7c3aed"/>
+          </pattern>
+        </defs>
+        <rect width="200" height="120" fill="url(#tess)"/>
+      </svg>
+    </div>
+
+    <!-- Coding playground -->
+    <div class="panel reveal" style="grid-column: 1 / -1;">
+      <h3>💻 Coding Playground (JavaScript)</h3>
+      <p>Write JavaScript and press Run. Use <code>console.log()</code> to print results.</p>
+      <div class="row" style="justify-content:flex-start; margin:0 0 10px;">
+        <button class="chip" data-tmpl="hello" id="tmplHello">Hello</button>
+        <button class="chip" data-tmpl="loop" id="tmplLoop">Loop</button>
+        <button class="chip" data-tmpl="sum" id="tmplSum">Add prices</button>
+      </div>
+      <textarea id="codeBox" class="code-box" spellcheck="false"></textarea>
+      <div class="row" style="justify-content:flex-start;">
+        <button class="btn small" id="runCode">▶️ Run code</button>
+      </div>
+      <pre id="codeOutput">(output appears here)</pre>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE -->
+<section id="create">
+  <h2 class="reveal">Create &amp; <span class="gradient-text">Share</span> <span class="float">🖌️</span></h2>
+
+  <div class="sub-grid">
+    <div class="panel reveal">
+      <h3>✏️ Mini Drawing Pad</h3>
+      <canvas id="drawCanvas" class="draw" width="640" height="360"></canvas>
+      <div class="row">
+        <input type="color" id="drawColor" value="#111827">
+        <input type="range" id="drawSize" min="2" max="30" value="6">
+        <button class="btn small" id="drawClear">Clear</button>
+        <button class="btn small alt" id="drawSave">Save PNG 💾</button>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <h3>🖼️ Art Gallery</h3>
+      <p>Upload your artwork (under 1.5 MB) with a title and an artist statement.</p>
+      <div class="field"><input type="text" id="galleryTitle" placeholder="Artwork title" maxlength="60"></div>
+      <div class="field"><textarea id="galleryStatement" placeholder="Artist statement: what does your work show?" style="min-height:70px;"></textarea></div>
+      <div class="field"><input type="file" id="galleryFile" accept="image/*"></div>
+      <div class="row"><button class="btn small" id="gallerySave">Add to gallery 🖼️</button></div>
+      <div class="grid" id="galleryList" style="margin-top:16px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIE -->
+<section id="artie">
+  <h2 class="reveal">Ask <span class="gradient-text">Artie</span> <span class="float">🤖</span></h2>
+  <p class="subtitle reveal" style="margin-top:0;">
+    Ask about our electives, get study tips, ask for a joke, or type <strong>"quiz me"</strong>. Add <strong>"explain simply"</strong> for an easier answer.
+  </p>
+  <div class="chat-wrap reveal">
+    <div id="chatBox"></div>
+    <div class="chips">
+      <span class="chip" data-q="Tell me a joke">😂 Joke</span>
+      <span class="chip" data-q="What is supply and demand?">💰 Supply and demand</span>
+      <span class="chip" data-q="What is binary?">💻 Binary</span>
+      <span class="chip" data-q="Explain Pythagoras">📐 Pythagoras</span>
+      <span class="chip" data-q="Where is Lake Volta?">🌍 Lake Volta</span>
+      <span class="chip" data-q="Quiz me">🧠 Quiz me</span>
+      <span class="chip" data-q="Give me a study tip">📚 Study tip</span>
+    </div>
+    <form id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type your question here..." autocomplete="off" maxlength="300">
+      <button class="btn" type="submit">Send ✈️</button>
+    </form>
+  </div>
+</section>
+
+<!-- CLASS -->
+<section id="class">
+  <h2 class="reveal">My <span class="gradient-text">Class</span> <span class="float">🏫</span></h2>
+
+  <div class="sub-grid">
+    <div class="panel reveal">
+      <h3>📌 Announcements</h3>
+      <div id="announceList"></div>
+    </div>
+    <div class="panel reveal">
+      <h3>📤 Assignment Links</h3>
+      <div id="assignList"></div>
+    </div>
+  </div>
+
+  <div class="sub-grid">
+    <div class="panel reveal">
+      <h3>👤 My Progress</h3>
+      <div class="field">
+        <input type="text" id="studentName" placeholder="Your name" maxlength="40">
+        <button class="btn small" id="saveName">Save name</button>
+      </div>
+      <p id="progressInfo"></p>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div class="row"><button class="btn small" id="resetMine">Clear my data on this device</button></div>
+    </div>
+
+    <div class="panel reveal">
+      <h3>💬 Feedback Box</h3>
+      <p>Tell your teacher what you like, what is confusing, or what to add. You can stay anonymous.</p>
+      <textarea id="feedbackText" placeholder="Write your feedback..." maxlength="600"></textarea>
+      <div class="row">
+        <button class="btn small" id="sendFeedback">Send feedback 📨</button>
+        <button class="btn small alt" id="emailFeedback">Email teacher ✉️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER DASHBOARD -->
+<section id="dashboard">
+  <div class="panel reveal">
+    <h2>🔐 Teacher Dashboard</h2>
+    <p style="color:var(--muted);">Results saved on this device. To see results from every student's device, connect Google Sheets or a similar free service.</p>
+    <div id="dashContent"></div>
+    <h3 style="margin-top:18px;">📋 Class roll</h3>
+    <p style="color:var(--muted);">One name per line. Names with a saved quiz score are marked ✅.</p>
+    <textarea id="rollInput" placeholder="Ama Mensah&#10;Kwame Asante"></textarea>
+    <div class="row">
+      <button class="btn small" id="saveRoll">Save roll</button>
+      <button class="btn small alt" id="exportCsv">Export scores CSV 📥</button>
+      <button class="btn small" id="clearData">Clear scores and feedback</button>
+      <button class="btn small" id="closeDash">Close</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with 💜 for General Art 4 by Mr. Frimpong &middot; Keep learning, keep creating!</p>
+  <p style="margin-top:10px;"><button class="chip" id="dashBtn">🔐 Teacher login</button></p>
+</footer>
+
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   1. CONFIGURATION (edit these for your class)
+   ========================================================= */
+const CONFIG = {
+  teacherEmail: "your.email@example.com",
+  teacherPin: "1234",
+  announcements: [
+    { date: "Welcome", text: "Welcome to the General Art 4 Hub! Explore your electives and have fun." },
+    { date: "Reminder", text: "Bring your sketchbook to the next art lesson." }
+  ],
+  assignments: [
+    { title: "Economics: supply and demand worksheet", url: "#" },
+    { title: "Computing: binary practice", url: "#" }
+  ]
+};
+
+/* =========================================================
+   2. DATA
+   ========================================================= */
+const FUN_FACTS = [
+  "🍯 Honey never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.",
+  "🐙 Octopuses have three hearts and blue blood.",
+  "🧵 Kente cloth is woven on narrow strips that are then sewn together.",
+  "💻 The word 'computer' originally referred to people who performed calculations.",
+  "🌊 Lake Volta was created when the Akosombo Dam was built on the Volta River.",
+  "🎨 Red, yellow and blue are the traditional primary colours in painting.",
+  "📈 'Opportunity cost' is what you give up when you make a choice."
+];
+
+const QUESTIONS = [
+  { q: "What is the base of the binary number system?", options: ["8", "2", "10", "16"], answer: 1 },
+  { q: "What is the capital city of the Ashanti Region in Ghana?", options: ["Accra", "Kumasi", "Tamale", "Cape Coast"], answer: 1 },
+  { q: "According to the law of demand, what happens to quantity demanded when price rises?", options: ["It rises", "It falls", "It stays the same", "It doubles"], answer: 1 },
+  { q: "In a right-angled triangle, which formula is correct?", options: ["a + b = c", "a² + b² = c²", "ab = c²", "c = a / b"], answer: 1 },
+  { q: "Which set contains the three traditional primary colours?", options: ["Red, Green, Blue", "Red, Yellow, Blue", "Orange, Purple, Green", "Black, White, Grey"], answer: 1 }
+];
+
+const CHALLENGES = [
+  { q: "What is 1 + 1 in binary?", options: ["10", "11", "1", "2"], answer: 0 },
+  { q: "Which of these is a traditional primary colour?", options: ["Green", "Orange", "Blue", "Purple"], answer: 2 },
+  { q: "If bread prices rise and people buy less, which law does this show?", options: ["Law of demand", "Law of gravity", "Law of averages", "Law of inertia"], answer: 0 },
+  { q: "What is 20% of 80?", options: ["12", "16", "18", "20"], answer: 1 },
+  { q: "Which line measures distance east or west?", options: ["Latitude", "Longitude", "Equator", "Tropic"], answer: 1 },
+  { q: "In a right triangle with legs 3 and 4, what is the hypotenuse?", options: ["5", "6", "7", "12"], answer: 0 },
+  { q: "What is a step-by-step set of instructions called?", options: ["Algorithm", "Alphabet", "Abacus", "Atlas"], answer: 0 }
+];
+
+const GLOSSARY = [
+  { term: "Algorithm", def: "A clear, step-by-step set of instructions that solves a problem.", subject: "Computing" },
+  { term: "Binary", def: "A number system that uses only 0 and 1.", subject: "Computing" },
+  { term: "Artificial Intelligence", def: "Machines doing tasks that usually need human thinking, such as answering questions.", subject: "Computing" },
+  { term: "Supply", def: "The amount of a product producers are willing to offer for sale.", subject: "Economics" },
+  { term: "Demand", def: "The amount of a product buyers want to buy at a given price.", subject: "Economics" },
+  { term: "Inflation", def: "A general and continuing rise in prices over time.", subject: "Economics" },
+  { term: "Opportunity cost", def: "The value of the next best option you give up when you make a choice.", subject: "Economics" },
+  { term: "GDP", def: "Gross Domestic Product: the total value of goods and services produced in a country in a period.", subject: "Economics" },
+  { term: "Latitude", def: "Distance north or south of the equator, measured in degrees.", subject: "Geography" },
+  { term: "Longitude", def: "Distance east or west of the Prime Meridian, measured in degrees.", subject: "Geography" },
+  { term: "Map scale", def: "The ratio that links a distance on a map to the real distance on the ground.", subject: "Geography" },
+  { term: "Hypotenuse", def: "The longest side of a right-angled triangle, opposite the right angle.", subject: "Maths" },
+  { term: "Percentage", def: "A number out of 100. For example, 25% means 25 out of 100.", subject: "Maths" },
+  { term: "Probability", def: "A measure from 0 to 1 of how likely an event is to happen.", subject: "Maths" },
+  { term: "Primary colours", def: "Red, yellow and blue in traditional painting. They mix to make other colours.", subject: "Art" },
+  { term: "Symmetry", def: "When one half of a design is a mirror image of the other half.", subject: "Art" }
+];
+
+const PAIRS = [
+  ["Supply", "What producers offer for sale"],
+  ["Demand", "What buyers want to buy"],
+  ["Inflation", "General rise in prices over time"],
+  ["Binary", "Number system using only 0 and 1"],
+  ["Latitude", "Distance north or south of the equator"],
+  ["Longitude", "Distance east or west of the Prime Meridian"],
+  ["Hypotenuse", "Longest side of a right-angled triangle"],
+  ["Algorithm", "Step-by-step instructions to solve a problem"]
+];
+
+const WORDS = ["ALGORITHM", "BINARY", "INFLATION", "LATITUDE", "SUPPLY", "DEMAND", "VOLTA", "KENTE", "GEOGRAPHY", "PYTHAGORAS"];
+
+const REGIONS = ["Ahafo", "Ashanti", "Bono", "Bono East", "Central", "Eastern", "Greater Accra", "North East", "Northern", "Oti", "Savannah", "Upper East", "Upper West", "Volta", "Western", "Western North"];
+
+const CITIES = {
+  "Accra": [5.6037, -0.1870],
+  "Kumasi": [6.6885, -1.6244],
+  "Tamale": [9.4075, -0.8533],
+  "London": [51.5074, -0.1278],
+  "Paris": [48.8566, 2.3522]
+};
+
+const PRIMARY = { red: "#dc2626", yellow: "#facc15", blue: "#2563eb" };
+const MIXES = {
+  "blue+red": { name: "Purple", hex: "#7c3aed" },
+  "blue+yellow": { name: "Green", hex: "#22c55e" },
+  "red+yellow": { name: "Orange", hex: "#f97316" }
+};
+
+const KENTE_COLORS = ["#f8fafc", "#facc15", "#16a34a", "#dc2626", "#111827"];
+
+const CODE_TEMPLATES = {
+  hello: 'console.log("Hello, General Art 4!");',
+  loop: 'for (let i = 1; i <= 5; i++) {\n  console.log("Count: " + i);\n}',
+  sum: 'const prices = [10, 25, 40];\nlet total = 0;\nfor (const p of prices) {\n  total += p;\n}\nconsole.log("Total: " + total);'
+};
+
+const BADGES = {
+  chatter: { name: "Chatterbox", emoji: "💬" },
+  quiz: { name: "Quiz Master", emoji: "🏆" },
+  flash: { name: "Flashcard Pro", emoji: "🃏" },
+  memory: { name: "Memory Hero", emoji: "🧠" },
+  word: { name: "Word Wizard", emoji: "🔤" },
+  daily: { name: "Daily Star", emoji: "⭐" },
+  artist: { name: "Young Artist", emoji: "🎨" },
+  coder: { name: "Coder", emoji: "💻" },
+  explorer: { name: "Explorer", emoji: "🌍" },
+  market: { name: "Market Mind", emoji: "📈" },
+  focus: { name: "Focus Champ", emoji: "⏱️" },
+  mathwiz: { name: "Maths Whiz", emoji: "➗" }
+};
+
+const JOKES = [
+  "Why did the computer go to the doctor? It had a virus! 🦠",
+  "Why do programmers prefer dark mode? Because light attracts bugs! 🐛",
+  "Why did the math book look so sad? It had too many problems. 📘",
+  "What do you call an economist who is always right? A fortune teller in a suit! 💼",
+  "How does an artist stay cool? They always carry a fresh palette! 🎨",
+  "Why did the binary number break up with the decimal? It had too many issues with its digits! 💔",
+  "Why was the map so calm during the exam? It knew exactly where it stood! 🗺️"
+];
+
+const LANG = {
+  en: { welcome: "WELCOME, STUDENTS 👋", start: "Start Exploring 🚀", joke: "Tell me a joke 😂" },
+  pidgin: { welcome: "WELCOME, PIKIN DEM 👋", start: "Make we start 🚀", joke: "Tell me joke 😂" },
+  twi: { welcome: "AKWAABA, ADESUA FO 👋", start: "Start Exploring 🚀", joke: "Tell me a joke 😂" }
+};
+
+const TOPICS = [
+  { keys: ["binary", "bit", "bits"], answer: "Binary is a number system that uses only two digits, 0 and 1. Computers use it because electronic circuits easily represent two states: on and off.", simple: "Binary is counting with only 0 and 1. A computer uses on and off switches, so 0 is off and 1 is on." },
+  { keys: ["algorithm", "algorithms"], answer: "An algorithm is a clear, step-by-step set of instructions for solving a problem. A recipe is an algorithm for cooking.", simple: "An algorithm is a list of steps. Like a recipe: do step 1, then step 2, and so on." },
+  { keys: ["python", "programming", "code", "coding"], answer: "Python is a popular programming language known for clean, readable syntax. It is great for beginners and is used in AI, data science and web development.", simple: "Python is a friendly computer language that reads almost like English." },
+  { keys: ["ai", "artificial", "intelligence", "machine learning"], answer: "Artificial Intelligence is the ability of machines to do tasks that normally need human thinking, such as recognising patterns and answering questions. Machine learning is one way AI learns, by studying many examples." },
+  { keys: ["supply", "demand", "law of demand"], answer: "Supply is how much producers offer for sale. Demand is how much buyers want. When demand is high and supply is low, prices tend to rise. When supply is high and demand is low, prices tend to fall." },
+  { keys: ["opportunity", "cost"], answer: "Opportunity cost is the value of the next best option you give up when you make a choice. If you game for an hour instead of studying, the opportunity cost is the study time you lost." },
+  { keys: ["inflation"], answer: "Inflation is a general and continuing rise in prices over time. When inflation is high, each cedi buys fewer goods and services." },
+  { keys: ["gdp", "gross domestic product"], answer: "GDP, or Gross Domestic Product, is the total market value of all goods and services produced within a country in a given period." },
+  { keys: ["latitude", "longitude", "coordinates"], answer: "Latitude measures distance north or south of the equator, from 0 to 90 degrees. Longitude measures distance east or west of the Prime Meridian, from 0 to 180 degrees. Together they locate any place on Earth." },
+  { keys: ["volta", "akosombo"], answer: "Lake Volta is a huge artificial lake in Ghana, created when the Akosombo Dam was built on the Volta River. It is one of the largest man-made lakes in the world." },
+  { keys: ["climate", "weather"], answer: "Climate is the typical weather of a place over many years. It depends on latitude, altitude, distance from the sea and prevailing winds." },
+  { keys: ["scale", "map"], answer: "A map scale links a map distance to the real distance. A scale of 1:50,000 means 1 cm on the map is 50,000 cm, or 500 metres, in reality." },
+  { keys: ["pythagoras", "pythagorean", "hypotenuse", "right triangle", "right angled"], answer: "Pythagoras' Theorem says that in a right-angled triangle, a² + b² = c², where c is the hypotenuse. Example: if a = 3 and b = 4, then c = 5.", simple: "In a right triangle, square the two short sides, add them, and the answer is the square of the long side. 3 and 4 give 5." },
+  { keys: ["percentage", "percent", "percentages"], answer: "To find a percentage of a number, multiply the number by the percentage written as a decimal. 20% of 150 is 150 × 0.20 = 30." },
+  { keys: ["quadratic", "formula", "roots"], answer: "The quadratic formula solves ax² + bx + c = 0. The solutions are x = (−b ± √(b² − 4ac)) / 2a. Example: x² − 5x + 6 = 0 has solutions x = 2 and x = 3." },
+  { keys: ["probability", "chance", "likely"], answer: "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). For a fair coin, the probability of heads is 0.5." },
+  { keys: ["primary", "colours", "colors", "colour", "color", "painting", "mix"], answer: "The traditional primary colours are red, yellow and blue. Red and yellow make orange, yellow and blue make green, and blue and red make purple." },
+  { keys: ["kente"], answer: "Kente is a colourful, hand-woven cloth from the Ashanti and Ewe peoples of Ghana. Each pattern and colour can carry its own meaning.", simple: "Kente is a bright woven cloth from Ghana. The patterns are made by weaving colourful strips together." },
+  { keys: ["symmetry", "mirror"], answer: "Symmetry means a design has matching parts on each side of a line, like a mirror image. Many Kente and African textile designs use symmetry." },
+  { keys: ["golden", "phi"], answer: "The golden ratio is about 1.618. A golden rectangle has sides in this ratio, and it often appears in art and design." },
+  { keys: ["tessellation", "tessellate", "tiles"], answer: "A tessellation is a pattern that covers a surface with no gaps or overlaps. Squares, equilateral triangles and regular hexagons all tessellate." },
+  { keys: ["pixel", "pixels", "image", "images"], answer: "A digital image is a grid of pixels. Each pixel's colour is stored as numbers, usually in binary, so the computer can rebuild the picture." },
+  { keys: ["exports", "export", "gold", "cocoa"], answer: "Ghana's major exports include gold and cocoa. When world prices for these change, the Ghanaian economy can feel the effect." },
+  { keys: ["ashanti", "kumasi"], answer: "Kumasi is the capital of the Ashanti Region in Ghana and is known as the Garden City. Ghana's capital is Accra." },
+  { keys: ["study", "tip", "tips", "revise", "revision", "exam", "exams"], answer: "Three study tips: 1) Study in 25-minute sessions with 5-minute breaks. 2) Explain what you learned to someone else. 3) Practise past questions, not just re-reading notes." }
+];
+
+const FALLBACKS = [
+  "Hmm, I'm not sure about that one yet. Try asking about binary, supply and demand, latitude, Pythagoras or percentages!",
+  "That's a tricky one! Ask about a topic from Computing, Economics, Geography or Elective Maths, or ask for a joke. 😄"
+];
+
+/* =========================================================
+   3. HELPERS
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+};
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+function roundTo(n) { return Math.round(n * 1000) / 1000; }
+function dateKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function para(text) { const p = document.createElement("p"); p.textContent = text; return p; }
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+let audioCtx = null;
+function beep(freq, dur, type) {
+  if (!settings.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type || "sine";
+    o.frequency.value = freq;
+    g.gain.value = 0.08;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function sfxCorrect() { beep(660, 0.12); setTimeout(() => beep(880, 0.15), 130); }
+function sfxWrong() { beep(220, 0.25, "sawtooth"); }
+function sfxClick() { beep(440, 0.05); }
+
+let voicesReady = [];
+
+function loadVoices() {
+  if ("speechSynthesis" in window) {
+    voicesReady = window.speechSynthesis.getVoices();
+  }
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakNow(text) {
+  if (!text) return;
+  if (!("speechSynthesis" in window)) {
+    toast("Read aloud is not supported in this browser. Try Chrome.");
+    return;
+  }
+  const synth = window.speechSynthesis;
+  if (!voicesReady.length) loadVoices();
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text.slice(0, 900));
+  u.rate = 0.95;
+  u.pitch = 1;
+  u.volume = 1;
+  const voice = voicesReady.find(v => /^en/i.test(v.lang)) || voicesReady[0];
+  if (voice) {
+    u.voice = voice;
+    u.lang = voice.lang;
+  } else {
+    u.lang = "en-US";
+  }
+  u.onerror = () => toast("Could not read aloud. Check the tablet's text-to-speech voice in Settings.");
+  setTimeout(() => synth.speak(u), 50);
+}
+
+/* =========================================================
+   4. SETTINGS (theme, text size, language, sound, speech)
+   ========================================================= */
+let settings = Object.assign(
+  { theme: "dark", size: 16, lang: "en", sound: true, tts: false, dys: false },
+  store.get("ga4_settings", {})
+);
+function saveSettings() { store.set("ga4_settings", settings); }
+
+function applyLanguage() {
+  const d = LANG[settings.lang] || LANG.en;
+  $("welcomeText").textContent = d.welcome;
+  $("startBtn").textContent = d.start;
+  $("heroJokeBtn").textContent = d.joke;
+}
+
+function applySettings() {
+  document.body.classList.toggle("light", settings.theme === "light");
+  document.body.classList.toggle("dys", !!settings.dys);
+  document.documentElement.style.fontSize = settings.size + "px";
+  $("themeBtn").textContent = settings.theme === "light" ? "🌞" : "🌙";
+  $("soundBtn").textContent = settings.sound ? "🔊" : "🔇";
+  $("ttsBtn").textContent = settings.tts ? "🗣️ On" : "🗣️ Off";
+  $("langSelect").value = settings.lang;
+  applyLanguage();
+}
+
+$("themeBtn").addEventListener("click", () => {
+  settings.theme = settings.theme === "dark" ? "light" : "dark";
+  saveSettings(); applySettings();
+});
+$("smallerBtn").addEventListener("click", () => {
+  settings.size = Math.max(12, settings.size - 1);
+  saveSettings(); applySettings();
+});
+$("biggerBtn").addEventListener("click", () => {
+  settings.size = Math.min(22, settings.size + 1);
+  saveSettings(); applySettings();
+});
+$("dysBtn").addEventListener("click", () => {
+  settings.dys = !settings.dys;
+  saveSettings(); applySettings();
+});
+$("soundBtn").addEventListener("click", () => {
+  settings.sound = !settings.sound;
+  saveSettings(); applySettings();
+  if (settings.sound) sfxClick();
+});
+$("ttsBtn").addEventListener("click", () => {
+  settings.tts = !settings.tts;
+  saveSettings(); applySettings();
+  if (settings.tts) speakNow("Read aloud is on.");
+});
+$("langSelect").addEventListener("change", (e) => {
+  settings.lang = e.target.value;
+  saveSettings(); applySettings();
+});
+
+/* =========================================================
+   5. BADGES, PROGRESS, STREAK
+   ========================================================= */
+let unlocked = store.get("ga4_badges", {});
+
+function renderBadges() {
+  const grid = $("badgeGrid");
+  grid.textContent = "";
+  Object.keys(BADGES).forEach((id) => {
+    const b = document.createElement("div");
+    b.className = "badge " + (unlocked[id] ? "on" : "off");
+    b.textContent = (unlocked[id] ? BADGES[id].emoji : "🔒") + " " + BADGES[id].name;
+    grid.appendChild(b);
+  });
+}
+
+function updateProgress() {
+  const name = store.get("ga4_name", "");
+  $("progressInfo").textContent =
+    (name ? "Student: " + name + " | " : "") +
+    "Badges earned: " + Object.keys(unlocked).length + " / " + Object.keys(BADGES).length;
+}
+
+function unlock(id) {
+  if (unlocked[id]) return;
+  unlocked[id] = true;
+  store.set("ga4_badges", unlocked);
+  toast("🏅 Badge unlocked: " + BADGES[id].emoji + " " + BADGES[id].name);
+  sfxCorrect();
+  renderBadges();
+  updateProgress();
+}
+
+function updateStreak() {
+  const today = dateKey(new Date());
+  const yesterday = dateKey(new Date(Date.now() - 86400000));
+  const info = store.get("ga4_streak", { last: "", count: 0 });
+  if (info.last !== today) {
+    info.count = info.last === yesterday ? info.count + 1 : 1;
+    info.last = today;
+    store.set("ga4_streak", info);
+  }
+  $("streakInfo").textContent = "🔥 Study streak: " + info.count + " day" + (info.count === 1 ? "" : "s");
+}
+
+/* =========================================================
+   6. SCROLL REVEAL, COUNTERS, PARTICLES
+   ========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("show"); });
+}, { threshold: 0.12 });
+$$(".reveal").forEach((el) => revealObserver.observe(el));
+
+let countersDone = false;
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting && !countersDone) {
+      countersDone = true;
+      $$(".stat").forEach((el) => {
+        const target = Number(el.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current;
+        }, 25);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+statObserver.observe(document.querySelector(".stats"));
+
+(function particles() {
+  const canvas = $("particles");
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, dots = [];
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = Math.min(70, Math.floor((w * h) / 20000));
+    dots = [];
+    for (let i = 0; i < count; i++) {
+      dots.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2 + 1
+      });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > w) d.vx *= -1;
+      if (d.y < 0 || d.y > h) d.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.fill();
+    }
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = "rgba(6,182,212," + ((1 - dist / 120) * 0.25) + ")";
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+/* =========================================================
+   7. HERO JOKE AND ELECTIVES TABS
+   ========================================================= */
+$("heroJokeBtn").addEventListener("click", () => {
+  const j = pick(JOKES);
+  $("heroJoke").textContent = j;
+  speak(j);
+});
+
+$$(".tab-btn[data-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    $$(".tab-btn[data-tab]").forEach((b) => b.classList.remove("active"));
+    $$(".tab-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.tab).classList.add("active");
+    sfxClick();
+  });
+});
+
+$("readBtn").addEventListener("click", () => {
+  const panel = document.querySelector(".tab-panel.active");
+  speakNow(panel.textContent.replace(/\s+/g, " ").trim());
+});
+
+/* =========================================================
+   8. GLOSSARY
+   ========================================================= */
+function renderGlossary(filter) {
+  const list = $("glossList");
+  list.textContent = "";
+  const f = (filter || "").trim().toLowerCase();
+  const items = GLOSSARY
+    .filter((g) => !f || g.term.toLowerCase().includes(f) || g.def.toLowerCase().includes(f))
+    .sort((a, b) => a.term.localeCompare(b.term));
+  if (!items.length) { list.appendChild(para("No matching terms. Try another word.")); return; }
+  items.forEach((g) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const h = document.createElement("h3");
+    h.textContent = g.term + " (" + g.subject + ")";
+    c.append(h, para(g.def));
+    list.appendChild(c);
+  });
+}
+$("glossSearch").addEventListener("input", (e) => renderGlossary(e.target.value));
+
+/* =========================================================
+   9. FLASHCARDS
+   ========================================================= */
+let cardOrder = GLOSSARY.map((_, i) => i);
+let cardIndex = 0;
+let flips = store.get("ga4_flips", 0);
+
+function showCard() {
+  const g = GLOSSARY[cardOrder[cardIndex]];
+  $("flashCard").classList.remove("flipped");
+  $("cardFront").textContent = g.term;
+  $("cardBack").textContent = g.def;
+  $("cardCount").textContent = (cardIndex + 1) + " / " + GLOSSARY.length;
+}
+
+$("flashCard").addEventListener("click", () => {
+  const card = $("flashCard");
+  card.classList.toggle("flipped");
+  if (card.classList.contains("flipped")) {
+    flips++;
+    store.set("ga4_flips", flips);
+    if (flips >= 10) unlock("flash");
+  }
+  sfxClick();
+});
+$("nextCard").addEventListener("click", () => {
+  cardIndex = (cardIndex + 1) % cardOrder.length; showCard();
+});
+$("prevCard").addEventListener("click", () => {
+  cardIndex = (cardIndex - 1 + cardOrder.length) % cardOrder.length; showCard();
+});
+$("shuffleCards").addEventListener("click", () => {
+  cardOrder = shuffle(cardOrder.slice());
+  cardIndex = 0; showCard(); sfxClick();
+});
+
+/* =========================================================
+   10. MEMORY MATCH
+   ========================================================= */
+let deck = [], picked = [], busy = false, moves = 0, matched = 0;
+
+function memoryInfoText() {
+  return "Moves: " + moves + " | Matched: " + matched + " / " + PAIRS.length;
+}
+
+function buildMemory() {
+  const cards = [];
+  PAIRS.forEach((p, i) => {
+    cards.push({ key: i, text: p[0] });
+    cards.push({ key: i, text: p[1] });
+  });
+  deck = shuffle(cards);
+  picked = []; busy = false; moves = 0; matched = 0;
+  $("memoryInfo").textContent = memoryInfoText();
+  const grid = $("memoryGrid");
+  grid.textContent = "";
+  deck.forEach((_, idx) => {
+    const el = document.createElement("button");
+    el.className = "mem-card";
+    el.textContent = "?";
+    el.addEventListener("click", () => flipMemory(idx, el));
+    grid.appendChild(el);
+  });
+}
+
+function flipMemory(idx, el) {
+  if (busy || el.classList.contains("open") || el.classList.contains("done")) return;
+  el.classList.add("open");
+  el.textContent = deck[idx].text;
+  picked.push({ idx: idx, el: el });
+  if (picked.length === 2) {
+    moves++;
+    busy = true;
+    const a = picked[0], b = picked[1];
+    if (deck[a.idx].key === deck[b.idx].key) {
+      a.el.classList.remove("open"); a.el.classList.add("done");
+      b.el.classList.remove("open"); b.el.classList.add("done");
+      matched++;
+      picked = []; busy = false;
+      sfxCorrect();
+      $("memoryInfo").textContent = memoryInfoText();
+      if (matched === PAIRS.length) {
+        $("memoryInfo").textContent = "🎉 Finished in " + moves + " moves!";
+        unlock("memory");
+        celebrate();
+      }
+    } else {
+      sfxWrong();
+      setTimeout(() => {
+        a.el.classList.remove("open"); a.el.textContent = "?";
+        b.el.classList.remove("open"); b.el.textContent = "?";
+        picked = []; busy = false;
+        $("memoryInfo").textContent = memoryInfoText();
+      }, 900);
+    }
+  }
+}
+$("memoryReset").addEventListener("click", buildMemory);
+
+/* =========================================================
+   11. WORD SCRAMBLE
+   ========================================================= */
+let currentWord = "";
+
+function scrambleWord(w) {
+  let s = w, tries = 0;
+  do {
+    s = shuffle(w.split("")).join("");
+    tries++;
+  } while (s === w && tries < 20);
+  return s;
+}
+
+function newWord() {
+  currentWord = pick(WORDS);
+  $("scrambleText").textContent = scrambleWord(currentWord);
+  $("scrambleInput").value = "";
+  $("scrambleMsg").textContent = "";
+}
+
+$("scrambleCheck").addEventListener("click", () => {
+  const guess = $("scrambleInput").value.trim().toUpperCase();
+  if (!guess) return;
+  if (guess === currentWord) {
+    $("scrambleMsg").textContent = "✅ Correct! Well done.";
+    sfxCorrect();
+    unlock("word");
+  } else {
+    $("scrambleMsg").textContent = "Not quite. Hint: the word has " + currentWord.length + " letters.";
+    sfxWrong();
+  }
+});
+$("scrambleInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("scrambleCheck").click();
+});
+$("scrambleNext").addEventListener("click", newWord);
+
+/* =========================================================
+   12. POMODORO TIMER
+   ========================================================= */
+let pomoSeconds = 25 * 60, pomoWork = true, pomoTimer = null;
+
+function renderPomo() {
+  const m = Math.floor(pomoSeconds / 60), s = pomoSeconds % 60;
+  $("pomoDisplay").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  $("pomoMode").textContent = pomoWork ? "Study time 📖" : "Break time ☕";
+}
+
+$("pomoStart").addEventListener("click", () => {
+  if (pomoTimer) {
+    clearInterval(pomoTimer);
+    pomoTimer = null;
+    $("pomoStart").textContent = "Start ▶️";
+    return;
+  }
+  $("pomoStart").textContent = "Pause ⏸️";
+  pomoTimer = setInterval(() => {
+    pomoSeconds--;
+    if (pomoSeconds <= 0) {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      $("pomoStart").textContent = "Start ▶️";
+      if (pomoWork) {
+        unlock("focus");
+        const msg = "Great focus! Time for a break.";
+        toast("🎉 " + msg);
+        speakNow(msg);
+        pomoWork = false;
+        pomoSeconds = 5 * 60;
+      } else {
+        toast("Break over. Back to study!");
+        pomoWork = true;
+        pomoSeconds = 25 * 60;
+      }
+    }
+    renderPomo();
+  }, 1000);
+});
+$("pomoReset").addEventListener("click", () => {
+  clearInterval(pomoTimer);
+  pomoTimer = null;
+  $("pomoStart").textContent = "Start ▶️";
+  pomoWork = true;
+  pomoSeconds = 25 * 60;
+  renderPomo();
+});
+
+/* =========================================================
+   13. FUN FACTS AND DAILY CHALLENGE
+   ========================================================= */
+let factIndex = 0;
+function showFact() {
+  const box = $("factBox");
+  box.style.opacity = 0;
+  setTimeout(() => {
+    box.textContent = FUN_FACTS[factIndex];
+    box.style.opacity = 1;
+    factIndex = (factIndex + 1) % FUN_FACTS.length;
+  }, 300);
+}
+$("nextFactBtn").addEventListener("click", showFact);
+
+function renderDaily() {
+  const d = new Date();
+  const key = dateKey(d);
+  const idx = d.getDate() % CHALLENGES.length;
+  const ch = CHALLENGES[idx];
+  const saved = store.get("ga4_daily", {});
+  const opts = $("dailyOptions");
+  opts.textContent = "";
+  $("dailyQ").textContent = ch.q;
+
+  if (saved.key === key) {
+    $("dailyMsg").textContent = saved.correct
+      ? "✅ You answered today's challenge correctly. Come back tomorrow!"
+      : "You already tried today. Come back tomorrow for a new challenge!";
+    $("mysteryFact").textContent = "🔓 Mystery fact: " + FUN_FACTS[saved.idx % FUN_FACTS.length];
+    return;
+  }
+
+  ch.options.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "quiz-option";
+    b.textContent = o;
+    b.addEventListener("click", () => answerDaily(i, ch, key, b));
+    opts.appendChild(b);
+  });
+  $("dailyMsg").textContent = "";
+  $("mysteryFact").textContent = "🔒 Answer today's challenge to unlock a mystery fact!";
+}
+
+function answerDaily(i, ch, key, btn) {
+  const buttons = $("dailyOptions").querySelectorAll("button");
+  buttons.forEach((b) => b.disabled = true);
+  const correct = i === ch.answer;
+  const mIdx = Math.floor(Math.random() * FUN_FACTS.length);
+  store.set("ga4_daily", { key: key, correct: correct, idx: mIdx });
+  if (correct) {
+    btn.classList.add("correct");
+    $("dailyMsg").textContent = "🎉 Correct! Mystery fact unlocked.";
+    sfxCorrect();
+    unlock("daily");
+  } else {
+    btn.classList.add("wrong");
+    buttons[ch.answer].classList.add("correct");
+    $("dailyMsg").textContent = "Not this time. The right answer is highlighted. Come back tomorrow!";
+    sfxWrong();
+  }
+  $("mysteryFact").textContent = "🔓 Mystery fact: " + FUN_FACTS[mIdx];
+  speak($("dailyMsg").textContent);
+}
+
+/* =========================================================
+   14. QUIZ (scores saved, worksheet printing)
+   ========================================================= */
+let qIndex = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  answered = false;
+  $("quizFeedback").textContent = "";
+  $("nextQBtn").style.display = "none";
+  $("restartBtn").style.display = "none";
+  const item = QUESTIONS[qIndex];
+  $("qCount").textContent = "Question " + (qIndex + 1) + " of " + QUESTIONS.length;
+  $("qText").textContent = item.q;
+  const box = $("qOptions");
+  box.textContent = "";
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.textContent = opt;
+    btn.addEventListener("click", () => chooseAnswer(i, btn));
+    box.appendChild(btn);
+  });
+}
+
+function chooseAnswer(index, btn) {
+  if (answered) return;
+  answered = true;
+  const correctIndex = QUESTIONS[qIndex].answer;
+  const buttons = $("qOptions").querySelectorAll(".quiz-option");
+  buttons.forEach((b) => b.disabled = true);
+  const fb = $("quizFeedback");
+  if (index === correctIndex) {
+    btn.classList.add("correct");
+    score++;
+    fb.textContent = "🎉 Correct! Well done!";
+    fb.style.color = "#22c55e";
+    sfxCorrect();
+  } else {
+    btn.classList.add("wrong");
+    buttons[correctIndex].classList.add("correct");
+    fb.textContent = "Not quite. The correct answer is highlighted.";
+    fb.style.color = "#f59e0b";
+    sfxWrong();
+  }
+  if (qIndex < QUESTIONS.length - 1) {
+    $("nextQBtn").style.display = "inline-block";
+  } else {
+    showFinalScore();
+  }
+}
+
+function showFinalScore() {
+  $("qCount").textContent = "Quiz complete!";
+  $("qText").textContent = "Your score: " + score + " / " + QUESTIONS.length;
+  $("qOptions").textContent = "";
+  const name = store.get("ga4_name", "") || "Anonymous";
+  const list = store.get("ga4_scores", []);
+  list.push({ name: name, score: score, total: QUESTIONS.length, date: new Date().toLocaleDateString() });
+  store.set("ga4_scores", list.slice(-500));
+  let message;
+  if (score === QUESTIONS.length) {
+    message = "🏆 Perfect score! You are a star!";
+    unlock("quiz");
+    celebrate();
+  } else if (score >= 3) {
+    message = "👏 Great effort! Keep practising.";
+  } else {
+    message = "💪 Keep going! Every attempt makes you stronger.";
+  }
+  const fb = $("quizFeedback");
+  fb.textContent = message;
+  fb.style.color = "#06b6d4";
+  speak(message);
+  $("restartBtn").style.display = "inline-block";
+}
+
+$("nextQBtn").addEventListener("click", () => { qIndex++; renderQuestion(); });
+$("restartBtn").addEventListener("click", () => { qIndex = 0; score = 0; renderQuestion(); });
+
+$("printBtn").addEventListener("click", () => {
+  const area = $("printArea");
+  area.textContent = "";
+  const h = document.createElement("h1");
+  h.textContent = "General Art 4 Worksheet";
+  area.appendChild(h);
+  area.appendChild(para("Name: ______________________________     Date: ______________"));
+  QUESTIONS.forEach((q, i) => {
+    area.appendChild(para((i + 1) + ". " + q.q));
+    q.options.forEach((o, j) => {
+      area.appendChild(para("     " + String.fromCharCode(65 + j) + ") " + o));
+    });
+    area.appendChild(para("Answer: ____________________________________"));
+  });
+  window.print();
+});
+
+/* =========================================================
+   15. MARKET SIMULATOR
+   ========================================================= */
+const EQ_PRICE = (100 - 10) / (2 + 3);   // 18
+const EQ_QTY = 100 - 2 * EQ_PRICE;        // 64
+
+function renderMarket() {
+  const P = Number($("priceSlider").value);
+  const Qd = Math.max(0, 100 - 2 * P);
+  const Qs = Math.max(0, 10 + 3 * P);
+  $("priceLabel").textContent = "Price: " + P;
+  $("demandLine").textContent = "Quantity demanded = 100 − 2 × " + P + " = " + Qd;
+  $("supplyLine").textContent = "Quantity supplied = 10 + 3 × " + P + " = " + Qs;
+  $("demandBar").style.width = Math.min(100, Qd) + "%";
+  $("supplyBar").style.width = Math.min(100, Qs) + "%";
+  let msg;
+  if (Qd > Qs) msg = "Shortage: buyers want more than sellers offer. Prices tend to rise.";
+  else if (Qs > Qd) msg = "Surplus: sellers offer more than buyers want. Prices tend to fall.";
+  else msg = "⚖️ Equilibrium! Supply equals demand.";
+  $("marketMsg").textContent = msg;
+  if (P === EQ_PRICE) unlock("market");
+}
+$("priceSlider").addEventListener("input", renderMarket);
+$("equilibriumInfo").textContent = "Hint: equilibrium is where 100 − 2P = 10 + 3P. Answer: price " + EQ_PRICE + ", quantity " + EQ_QTY + ".";
+
+/* =========================================================
+   16. GEOGRAPHY: REGION FINDER AND DISTANCE
+   ========================================================= */
+let regionTarget = "", regionScore = 0, regionTries = 0;
+
+function newRegion() {
+  regionTarget = pick(REGIONS);
+  $("regionQ").textContent = "Find and click: " + regionTarget;
+  $("regionMsg").textContent = "";
+}
+
+function buildRegionGrid() {
+  const g = $("regionGrid");
+  g.textContent = "";
+  REGIONS.forEach((name) => {
+    const t = document.createElement("button");
+    t.className = "region-tile";
+    t.textContent = name;
+    t.addEventListener("click", () => pickRegion(name, t));
+    g.appendChild(t);
+  });
+}
+
+function pickRegion(name, tile) {
+  regionTries++;
+  if (name === regionTarget) {
+    tile.classList.add("correct");
+    regionScore++;
+    $("regionMsg").textContent = "✅ Correct! Score: " + regionScore + " / " + regionTries;
+    sfxCorrect();
+    if (regionScore >= 5) unlock("explorer");
+    setTimeout(() => {
+      $("regionGrid").querySelectorAll(".region-tile").forEach((t) => t.classList.remove("correct", "wrong"));
+      newRegion();
+    }, 900);
+  } else {
+    tile.classList.add("wrong");
+    $("regionMsg").textContent = "Not that one. Try again!";
+    sfxWrong();
+    setTimeout(() => tile.classList.remove("wrong"), 600);
+  }
+}
+$("newRegionBtn").addEventListener("click", newRegion);
+
+function distanceKm(a, b) {
+  const R = 6371;
+  const toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(b[0] - a[0]);
+  const dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function fillCitySelect(sel, defaultName) {
+  Object.keys(CITIES).forEach((name) => {
+    const o = document.createElement("option");
+    o.value = name;
+    o.textContent = name;
+    if (name === defaultName) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+
+$("distBtn").addEventListener("click", () => {
+  const a = $("cityA").value, b = $("cityB").value;
+  if (a === b) { $("distResult").textContent = "Choose two different places."; return; }
+  const km = distanceKm(CITIES[a], CITIES[b]);
+  $("distResult").textContent = "Straight-line distance from " + a + " to " + b + " ≈ " + Math.round(km) + " km";
+  unlock("explorer");
+});
+
+/* =========================================================
+   17. MATHS LAB
+   ========================================================= */
+$("pythBtn").addEventListener("click", () => {
+  const mode = $("pythMode").value;
+  const raw1 = $("mathA").value, raw2 = $("mathB").value;
+  const x = Number(raw1), y = Number(raw2);
+  const out = $("pythResult");
+  if (raw1.trim() === "" || raw2.trim() === "" || !(x > 0) || !(y > 0)) {
+    out.textContent = "Please enter two positive numbers.";
+    return;
+  }
+  if (mode === "hyp") {
+    out.textContent = "Hypotenuse c = √(" + x + "² + " + y + "²) = " + roundTo(Math.sqrt(x * x + y * y));
+  } else {
+    if (x <= y) { out.textContent = "The hypotenuse must be longer than the known leg."; return; }
+    out.textContent = "Missing leg = √(" + x + "² − " + y + "²) = " + roundTo(Math.sqrt(x * x - y * y));
+  }
+  unlock("mathwiz");
+});
+
+$("quadBtn").addEventListener("click", () => {
+  const raws = [$("qa").value, $("qb").value, $("qc").value];
+  const out = $("quadResult");
+  if (raws.some((r) => r.trim() === "")) { out.textContent = "Please fill in a, b and c."; return; }
+  const a = Number(raws[0]), b = Number(raws[1]), c = Number(raws[2]);
+  if (a === 0) { out.textContent = "a must not be 0 in a quadratic equation."; return; }
+  const d = b * b - 4 * a * c;
+  if (d < 0) {
+    out.textContent = "Discriminant = " + d + " is negative, so there are no real solutions.";
+  } else if (d === 0) {
+    out.textContent = "Discriminant = 0. One repeated solution: x = " + roundTo(-b / (2 * a));
+  } else {
+    const r = Math.sqrt(d);
+    const x1 = (-b + r) / (2 * a), x2 = (-b - r) / (2 * a);
+    out.textContent = "Discriminant = " + d + ". Solutions: x = " + roundTo(x1) + " and x = " + roundTo(x2);
+  }
+  unlock("mathwiz");
+});
+
+$("goldLen").addEventListener("input", () => {
+  const L = Number($("goldLen").value);
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  $("goldResult").textContent = L > 0
+    ? "Long side " + L + " → short side ≈ " + roundTo(L / PHI) + "  (ratio ≈ " + roundTo(PHI) + ")"
+    : "Enter a length above 0.";
+});
+
+/* =========================================================
+   18. COLOUR MIXER
+   ========================================================= */
+function renderMix() {
+  const a = $("mixA").value, b = $("mixB").value;
+  const out = $("mixResult");
+  out.textContent = "";
+  let name, hex, note;
+  if (a === b) {
+    name = "Pure " + a;
+    hex = PRIMARY[a];
+    note = "Mixing a colour with itself gives the same colour.";
+  } else {
+    const key = [a, b].sort().join("+");
+    const mix = MIXES[key];
+    name = mix.name;
+    hex = mix.hex;
+    note = a.charAt(0).toUpperCase() + a.slice(1) + " + " + b + " = " + mix.name;
+  }
+  const p = para(note);
+  p.className = "result";
+  const sw = document.createElement("div");
+  sw.className = "swatch";
+  sw.style.background = hex;
+  sw.title = name;
+  out.append(p, sw);
+}
+$("mixA").addEventListener("change", renderMix);
+$("mixB").addEventListener("change", renderMix);
+
+/* =========================================================
+   19. KENTE MAKER
+   ========================================================= */
+let kente = new Array(64).fill(0);
+
+function renderKente() {
+  const g = $("kenteGrid");
+  g.textContent = "";
+  kente.forEach((v, i) => {
+    const cell = document.createElement("div");
+    cell.className = "kente-cell";
+    cell.style.background = KENTE_COLORS[v];
+    cell.addEventListener("click", () => paintKente(i));
+    g.appendChild(cell);
+  });
+}
+
+function paintKente(i) {
+  const row = Math.floor(i / 8), col = i % 8;
+  const next = (kente[i] + 1) % KENTE_COLORS.length;
+  kente[i] = next;
+  if ($("kenteMirror").checked) kente[row * 8 + (7 - col)] = next;
+  renderKente();
+  sfxClick();
+}
+
+$("kenteClear").addEventListener("click", () => { kente = new Array(64).fill(0); renderKente(); });
+$("kenteRandom").addEventListener("click", () => {
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 4; c++) {
+      const v = Math.floor(Math.random() * KENTE_COLORS.length);
+      kente[r * 8 + c] = v;
+      kente[r * 8 + (7 - c)] = v;
+    }
+  }
+  renderKente();
+});
+
+/* =========================================================
+   20. PIXEL ART AND BINARY
+   ========================================================= */
+const PIX = 16;
+let pixels = new Array(PIX * PIX).fill(null);
+let painting = false;
+
+function renderPixels() {
+  const g = $("pixelGrid");
+  g.textContent = "";
+  pixels.forEach((col, i) => {
+    const p = document.createElement("div");
+    p.className = "pixel";
+    p.dataset.i = i;
+    if (col) p.style.background = col;
+    g.appendChild(p);
+  });
+}
+
+function paintPixel(el) {
+  if (!el || !el.dataset || el.dataset.i === undefined) return;
+  const i = Number(el.dataset.i);
+  pixels[i] = $("pixelColor").value;
+  el.style.background = pixels[i];
+}
+
+$("pixelGrid").addEventListener("pointerdown", (e) => {
+  painting = true;
+  paintPixel(e.target);
+  e.preventDefault();
+});
+$("pixelGrid").addEventListener("pointermove", (e) => {
+  if (!painting) return;
+  paintPixel(document.elementFromPoint(e.clientX, e.clientY));
+});
+window.addEventListener("pointerup", () => { painting = false; });
+
+$("pixelClear").addEventListener("click", () => {
+  pixels = new Array(PIX * PIX).fill(null);
+  renderPixels();
+});
+$("pixelBinary").addEventListener("click", () => {
+  let out = "";
+  for (let r = 0; r < PIX; r++) {
+    let row = "";
+    for (let c = 0; c < PIX; c++) row += pixels[r * PIX + c] ? "1" : "0";
+    out += row + "\n";
+  }
+  $("pixelBinaryOut").textContent = out + "\n1 = painted pixel, 0 = empty pixel";
+});
+
+/* =========================================================
+   21. CODING PLAYGROUND
+   ========================================================= */
+function runCode() {
+  const code = $("codeBox").value;
+  const logs = [];
+  const original = console.log;
+  console.log = function () {
+    logs.push(Array.from(arguments).map((a) => String(a)).join(" "));
+  };
+  try {
+    new Function(code)();
+  } catch (err) {
+    logs.push("Error: " + err.message);
+  } finally {
+    console.log = original;
+  }
+  $("codeOutput").textContent = logs.length ? logs.join("\n") : "(no output. Try console.log(...))";
+  unlock("coder");
+}
+$("runCode").addEventListener("click", runCode);
+["hello", "loop", "sum"].forEach((k) => {
+  $("tmpl" + k.charAt(0).toUpperCase() + k.slice(1)).addEventListener("click", () => {
+    $("codeBox").value = CODE_TEMPLATES[k];
+    sfxClick();
+  });
+});
+
+/* =========================================================
+   22. DRAWING PAD AND GALLERY
+   ========================================================= */
+const drawCanvas = $("drawCanvas");
+const dctx = drawCanvas.getContext("2d");
+let drawing = false, lastPt = null;
+
+function clearDrawing() {
+  dctx.fillStyle = "#ffffff";
+  dctx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+}
+clearDrawing();
+
+function canvasPoint(e) {
+  const r = drawCanvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left) * (drawCanvas.width / r.width),
+    y: (e.clientY - r.top) * (drawCanvas.height / r.height)
+  };
+}
+
+drawCanvas.addEventListener("pointerdown", (e) => {
+  drawing = true;
+  lastPt = canvasPoint(e);
+  drawCanvas.setPointerCapture(e.pointerId);
+});
+drawCanvas.addEventListener("pointermove", (e) => {
+  if (!drawing) return;
+  const p = canvasPoint(e);
+  dctx.strokeStyle = $("drawColor").value;
+  dctx.lineWidth = Number($("drawSize").value);
+  dctx.lineCap = "round";
+  dctx.beginPath();
+  dctx.moveTo(lastPt.x, lastPt.y);
+  dctx.lineTo(p.x, p.y);
+  dctx.stroke();
+  lastPt = p;
+});
+["pointerup", "pointercancel"].forEach((ev) => {
+  drawCanvas.addEventListener(ev, () => { drawing = false; });
+});
+
+$("drawClear").addEventListener("click", clearDrawing);
+$("drawSave").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = drawCanvas.toDataURL("image/png");
+  a.download = "my-drawing.png";
+  a.click();
+  unlock("artist");
+});
+
+let gallery = store.get("ga4_gallery", []);
+
+function renderGallery() {
+  const list = $("galleryList");
+  list.textContent = "";
+  if (!gallery.length) { list.appendChild(para("No artworks yet. Be the first to share!")); return; }
+  gallery.forEach((item) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const img = document.createElement("img");
+    img.src = item.img;
+    img.alt = item.title;
+    img.className = "gallery-img";
+    const h = document.createElement("h3");
+    h.textContent = item.title;
+    const del = document.createElement("button");
+    del.className = "chip";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => {
+      gallery = gallery.filter((g) => g.id !== item.id);
+      store.set("ga4_gallery", gallery);
+      renderGallery();
+    });
+    c.append(img, h, para(item.statement), del);
+    list.appendChild(c);
+  });
+}
+
+$("gallerySave").addEventListener("click", () => {
+  const file = $("galleryFile").files[0];
+  const title = $("galleryTitle").value.trim();
+  const statement = $("galleryStatement").value.trim();
+  if (!file) { toast("Please choose an image first."); return; }
+  if (!title) { toast("Please give your artwork a title."); return; }
+  if (file.size > 1500000) { toast("That image is too big. Please use one under 1.5 MB."); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const entry = { id: Date.now(), title: title, statement: statement || "No statement yet.", img: reader.result };
+    gallery.push(entry);
+    if (!store.set("ga4_gallery", gallery)) {
+      gallery.pop();
+      toast("Storage is full. Delete an old artwork first.");
+      return;
+    }
+    $("galleryTitle").value = "";
+    $("galleryStatement").value = "";
+    $("galleryFile").value = "";
+    renderGallery();
+    unlock("artist");
+    toast("🖼️ Artwork added to the gallery!");
+  };
+  reader.readAsDataURL(file);
+});
+
+/* =========================================================
+   23. ARTIE: THE CHATBOT
+   ========================================================= */
+function normalize(text) {
+  return text.toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function artieReply(raw) {
+  const q = normalize(raw);
+  if (q === "") return "Type a question and I will help! 🙂";
+
+  const simpleMode = /\b(simple|simply|explain like|kid|child|12)\b/.test(q);
+  const langPrefix = settings.lang === "pidgin" ? "No wahala! " : settings.lang === "twi" ? "Medaase! " : "";
+
+  if (/\bquiz\b/.test(q)) {
+    $("quiz").scrollIntoView({ behavior: "smooth" });
+    return "Let's go! I've taken you to the quiz. Good luck! 🧠";
+  }
+  if (/\b(joke|jokes|funny|laugh)\b/.test(q)) return pick(JOKES);
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening|akwaaba)\b/.test(q)) {
+    return pick([
+      "Hello there, student! 👋 What would you like to learn today?",
+      "Hi! I'm Artie, your learning buddy. Ask me anything about our electives!",
+      "Hey! Ready to learn something awesome today? 🚀"
+    ]);
+  }
+  if (/\b(thanks|thank you|thx|medaase)\b/.test(q)) {
+    return langPrefix + pick(["You're very welcome! Keep up the great work. 🌟", "Anytime! Learning is what I'm here for. 😊"]);
+  }
+  if (/\b(who are you|your name)\b/.test(q)) {
+    return "I'm Artie, the AI learning assistant for General Art 4! I can explain topics from our electives, share study tips, tell jokes and start a quiz.";
+  }
+  if (/\b(help|what can you do|options)\b/.test(q)) {
+    return "I can explain topics in Computing, Economics, Geography, Elective Maths and Art, give study tips, tell jokes, and start the quiz. Try 'quiz me' or 'explain simply binary'.";
+  }
+
+  let best = null, bestScore = 0;
+  TOPICS.forEach((topic) => {
+    let score = 0;
+    topic.keys.forEach((key) => {
+      if (new RegExp("\\b" + escapeRegex(key) + "\\b").test(q)) score++;
+    });
+    if (score > bestScore) { bestScore = score; best = topic; }
+  });
+
+  if (best) {
+    if (simpleMode && best.simple) return best.simple;
+    if (simpleMode) return "Here is a simpler version: " + best.answer;
+    return best.answer;
+  }
+  return pick(FALLBACKS);
+}
+
+const chatBox = $("chatBox");
+
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  return div;
+}
+
+function askArtie(question) {
+  const clean = question.trim();
+  if (clean === "") return;
+  unlock("chatter");
+  addMessage(clean, "user");
+  const typing = addMessage("Artie is thinking...", "bot typing");
+  setTimeout(() => {
+    typing.remove();
+    const reply = artieReply(clean);
+    addMessage(reply, "bot");
+    speak(reply);
+  }, 700);
+}
+
+$("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const value = $("chatInput").value;
+  $("chatInput").value = "";
+  askArtie(value);
+});
+$$(".chip[data-q]").forEach((chip) => {
+  chip.addEventListener("click", () => askArtie(chip.dataset.q));
+});
+
+/* =========================================================
+   24. CLASS: ANNOUNCEMENTS, ASSIGNMENTS, NAME, FEEDBACK, RESET
+   ========================================================= */
+function renderClass() {
+  const ann = $("announceList");
+  ann.textContent = "";
+  CONFIG.announcements.forEach((a) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const d = document.createElement("p");
+    d.textContent = "📌 " + a.date;
+    c.append(d, para(a.text));
+    ann.appendChild(c);
+  });
+
+  const asg = $("assignList");
+  asg.textContent = "";
+  CONFIG.assignments.forEach((a) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const h = document.createElement("h3");
+    h.textContent = a.title;
+    c.appendChild(h);
+    if (a.url && a.url !== "#") {
+      const l = document.createElement("a");
+      l.href = a.url;
+      l.target = "_blank";
+      l.rel = "noopener";
+      l.className = "btn small";
+      l.textContent = "Open / Submit ➡️";
+      c.appendChild(l);
+    } else {
+      c.appendChild(para("Link coming soon."));
+    }
+    asg.appendChild(c);
+  });
+}
+
+$("saveName").addEventListener("click", () => {
+  const name = $("studentName").value.trim();
+  if (!name) { toast("Please type your name first."); return; }
+  store.set("ga4_name", name);
+  updateProgress();
+  toast("Name saved. Welcome, " + name + "! 👋");
+});
+
+$("sendFeedback").addEventListener("click", () => {
+  const msg = $("feedbackText").value.trim();
+  if (!msg) { toast("Please write your feedback first."); return; }
+  const list = store.get("ga4_feedback", []);
+  list.push({ text: msg, date: new Date().toLocaleDateString() });
+  store.set("ga4_feedback", list.slice(-200));
+  $("feedbackText").value = "";
+  toast("Thank you! Your feedback was saved. ❤️");
+});
+
+$("emailFeedback").addEventListener("click", () => {
+  const msg = $("feedbackText").value.trim();
+  const subject = encodeURIComponent("General Art 4 Hub feedback");
+  const body = encodeURIComponent(msg || "Hello Mr. Frimpong,");
+  window.location.href = "mailto:" + CONFIG.teacherEmail + "?subject=" + subject + "&body=" + body;
+});
+
+$("resetMine").addEventListener("click", () => {
+  if (!confirm("Clear your name, badges, streak and daily progress on this device?")) return;
+  ["ga4_name", "ga4_badges", "ga4_streak", "ga4_daily", "ga4_flips"].forEach((k) => {
+    try { localStorage.removeItem(k); } catch (e) {}
+  });
+  location.reload();
+});
+
+/* =========================================================
+   25. TEACHER DASHBOARD
+   ========================================================= */
+$("dashBtn").addEventListener("click", () => {
+  const pin = prompt("Enter the teacher PIN:");
+  if (pin === null) return;
+  if (pin !== CONFIG.teacherPin) { toast("Wrong PIN."); return; }
+  $("dashboard").classList.add("open");
+  renderDashboard();
+  $("dashboard").scrollIntoView({ behavior: "smooth" });
+});
+
+$("closeDash").addEventListener("click", () => {
+  $("dashboard").classList.remove("open");
+});
+
+function renderDashboard() {
+  const box = $("dashContent");
+  box.textContent = "";
+  const scores = store.get("ga4_scores", []);
+  const feedback = store.get("ga4_feedback", []);
+
+  const h1 = document.createElement("h3");
+  h1.textContent = "Quiz scores (" + scores.length + ")";
+  box.appendChild(h1);
+  if (!scores.length) {
+    box.appendChild(para("No quiz results saved on this device yet."));
+  } else {
+    const table = document.createElement("table");
+    const head = document.createElement("tr");
+    ["Name", "Score", "Date"].forEach((t) => {
+      const th = document.createElement("th");
+      th.textContent = t;
+      head.appendChild(th);
+    });
+    table.appendChild(head);
+    scores.slice().reverse().forEach((s) => {
+      const tr = document.createElement("tr");
+      [s.name, s.score + " / " + s.total, s.date].forEach((v) => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
+  }
+
+  const h2 = document.createElement("h3");
+  h2.style.marginTop = "18px";
+  h2.textContent = "Feedback (" + feedback.length + ")";
+  box.appendChild(h2);
+  if (!feedback.length) {
+    box.appendChild(para("No feedback yet."));
+  } else {
+    feedback.slice().reverse().forEach((f) => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.style.marginTop = "8px";
+      c.append(para(f.date), para(f.text));
+      box.appendChild(c);
+    });
+  }
+
+  $("rollInput").value = store.get("ga4_roll", "");
+}
+
+$("saveRoll").addEventListener("click", () => {
+  const roll = $("rollInput").value;
+  store.set("ga4_roll", roll);
+  const names = roll.split("\n").map((n) => n.trim()).filter(Boolean);
+  const scores = store.get("ga4_scores", []);
+  const done = new Set(scores.map((s) => s.name));
+  const summary = names.map((n) => (done.has(n) ? "✅ " : "⬜ ") + n).join("\n");
+  toast("Roll saved: " + names.length + " students.");
+  if (summary) {
+    const c = document.createElement("pre");
+    c.textContent = summary;
+    $("dashContent").appendChild(c);
+  }
+});
+
+$("exportCsv").addEventListener("click", () => {
+  const scores = store.get("ga4_scores", []);
+  let csv = "Name,Score,Total,Date\n";
+  scores.forEach((s) => {
+    csv += '"' + String(s.name).replace(/"/g, '""') + '",' + s.score + "," + s.total + ',"' + s.date + '"\n';
+  });
+  const blob = new Blob([csv], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ga4-scores.csv";
+  a.click();
+});
+
+$("clearData").addEventListener("click", () => {
+  if (!confirm("Delete all quiz scores and feedback saved on this device?")) return;
+  store.set("ga4_scores", []);
+  store.set("ga4_feedback", []);
+  renderDashboard();
+  toast("Scores and feedback cleared.");
+});
+
+/* =========================================================
+   26. INITIALISE
+   ========================================================= */
+function init() {
+  applySettings();
+  updateStreak();
+  buildRegionGrid();
+  newRegion();
+  fillCitySelect($("cityA"), "Accra");
+  fillCitySelect($("cityB"), "Kumasi");
+  renderGlossary("");
+  showCard();
+  buildMemory();
+  newWord();
+  renderPomo();
+  showFact();
+  factIndex = 1;
+  setInterval(showFact, 9000);
+  renderDaily();
+  renderQuestion();
+  renderMarket();
+  renderMix();
+  renderKente();
+  renderPixels();
+  renderGallery();
+  renderClass();
+  renderBadges();
+  updateProgress();
+  $("studentName").value = store.get("ga4_name", "");
+  $("factBox").textContent = FUN_FACTS[0];
+  addMessage("Hi! I'm Artie 🤖. Ask me about our electives, or type 'joke' for a laugh!", "bot");
+}
+init();
+/* ===== EXTRA ANIMATIONS ===== */
+(function extraAnimations() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  
+  if (!reduceMotion) {
+    ["b1", "b2", "b3"].forEach((cls) => {
+      const b = document.createElement("div");
+      b.className = "blob " + cls;
+      document.body.appendChild(b);
+    });
+  }
+  
+  let lastSpark = 0;
+  document.addEventListener("pointermove", (e) => {
+    if (reduceMotion || e.pointerType !== "mouse") return;
+    const now = Date.now();
+    if (now - lastSpark < 45) return;
+    lastSpark = now;
+    const s = document.createElement("span");
+    s.className = "sparkle";
+    s.style.left = (e.clientX - 4) + "px";
+    s.style.top = (e.clientY - 4) + "px";
+    s.style.setProperty("--dx", (Math.random() * 40 - 20) + "px");
+    s.style.setProperty("--dy", (Math.random() * 40 - 20) + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 750);
+  });
+  
+  let tiltCard = null;
+  document.addEventListener("pointermove", (e) => {
+    if (reduceMotion || e.pointerType !== "mouse") return;
+    const card = e.target.closest ? e.target.closest(".card") : null;
+    if (tiltCard && tiltCard !== card) {
+      tiltCard.style.transform = "";
+      tiltCard = null;
+    }
+    if (!card) return;
+    tiltCard = card;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = "perspective(900px) rotateX(" + (-y * 8) + "deg) rotateY(" + (x * 8) + "deg) translateY(-5px)";
+  });
+  
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest ? e.target.closest(".btn, .tbtn, .chip, .tab-btn, .region-tile, .quiz-option") : null;
+    if (!target) return;
+    const r = target.getBoundingClientRect();
+    const size = Math.max(r.width, r.height);
+    const s = document.createElement("span");
+    s.className = "ripple";
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = (e.clientX - r.left - size / 2) + "px";
+    s.style.top = (e.clientY - r.top - size / 2) + "px";
+    target.appendChild(s);
+    setTimeout(() => s.remove(), 650);
+  });
+  
+  const answerFlash = new MutationObserver((mutations) => {
+    mutations.forEach((m) => {
+      const el = m.target;
+      if (el.nodeType !== 1) return;
+      if (el.classList.contains("wrong") && !el.dataset.shaking) {
+        el.dataset.shaking = "1";
+        el.classList.add("shake");
+        setTimeout(() => {
+          el.classList.remove("shake");
+          delete el.dataset.shaking;
+        }, 500);
+      }
+      if (el.classList.contains("correct") && !el.dataset.bouncing) {
+        el.dataset.bouncing = "1";
+        el.classList.add("bounce");
+        setTimeout(() => {
+          el.classList.remove("bounce");
+          delete el.dataset.bouncing;
+        }, 600);
+      }
+    });
+  });
+  answerFlash.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  
+  const nav = document.querySelector("nav");
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+  
+  $("heroJokeBtn").addEventListener("click", () => {
+    const j = $("heroJoke");
+    j.classList.remove("fadeUpAnim");
+    void j.offsetWidth;
+    j.classList.add("fadeUpAnim");
+  });
+})();
+
+/* ===== TOUCH SPARKLE BURST ===== */
+(function touchSparkles() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointerdown", (e) => {
+    const colours = ["#ffffff", "#f59e0b", "#06b6d4", "#ec4899", "#7c3aed"];
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.style.left = (e.clientX - 6) + "px";
+      s.style.top = (e.clientY - 6) + "px";
+      s.style.background = "radial-gradient(circle, #ffffff, " + colours[i % colours.length] + ")";
+      const angle = (Math.PI * 2 * i) / 12;
+      const dist = 40 + Math.random() * 30;
+      s.style.setProperty("--dx", (Math.cos(angle) * dist) + "px");
+      s.style.setProperty("--dy", (Math.sin(angle) * dist) + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }
+  });
+})();
+</script>
+</body>
+</html>
